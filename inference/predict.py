@@ -17,6 +17,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 from models.mask_rcnn import build_model, load_checkpoint
+from models.backbone_selection import get_device
 from inference.postprocess import postprocess_outputs
 from training.visualization import draw_instances, CATEGORY_NAMES
 
@@ -135,7 +136,7 @@ def run_on_image(img_path: Path, model, device, cfg, out_dir: Path):
 
 def main(args):
     cfg    = load_config(args.config)
-    device = torch.device("cpu")
+    device = get_device()
 
     print(f"\nDevice:  {device}")
     print(f"Weights: {args.weights}")

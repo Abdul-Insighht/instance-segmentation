@@ -29,6 +29,8 @@ def load_config(path: str) -> dict:
 def get_device() -> torch.device:
     # MPS crashes on Mask R-CNN training pass (Metal command buffer error)
     # MPS is reserved for inference only
+    if torch.cuda.is_available():
+        return torch.device("cuda")
     return torch.device("cpu")
 
 

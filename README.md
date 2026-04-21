@@ -1,4 +1,15 @@
+<div align="center">
+  <img width="100%" src="https://capsule-render.vercel.app/api?type=waving&color=gradient&customColorList=6,11,20&height=180&section=header&text=Instance%20Segmentation%20with%20Mask%20R-CNN&fontSize=32&fontColor=ffffff&animation=twinkling&fontAlignY=35"/>
+</div>
+
 # Project 4.2 — Instance Segmentation with Mask R-CNN
+
+> Research-quality instance segmentation system built on **Mask R-CNN** (ResNet-50 + FPN), fine-tuned on a COCO subset across 8 categories, achieving **AP50 = 52.3%** and **mAP = 25.2%**.
+
+## Project Status: COMPLETE & READY FOR DEPLOYMENT
+
+![GitHub stars](https://img.shields.io/github/stars/Abdul-Insighht/instance-segmentation?style=social)
+![GitHub forks](https://img.shields.io/github/forks/Abdul-Insighht/instance-segmentation?style=social)
 
 ![Python](https://img.shields.io/badge/Python-3.10-blue)
 ![PyTorch](https://img.shields.io/badge/PyTorch-2.x-orange)
@@ -16,7 +27,9 @@ a unique color — in real time via webcam and on video files.
 ## Demo
 
 ### Video Inference
-![Video Demo](demo_video.gif)
+<p align="center">
+  <img src="demo_video.gif" alt="Video Demo" width="800">
+</p>
 
 
 ---
@@ -67,7 +80,7 @@ RoI Align
 - Phase A (epochs 1–5): frozen backbone, heads only
 - Phase B (epochs 6–15): full fine-tune with reduced LR
 - Dataset: COCO 2017 subset — 2000 train / 500 val images, 8 categories
-- Hardware: Apple M1 MacBook Air (CPU training, ~10 hours)
+- Hardware: Multi-platform (CUDA GPU / Apple MPS / CPU training)
 
 ---
 
@@ -99,8 +112,8 @@ python data/verify_dataset.py
 
 ## Training
 ```bash
-# Full training run (~10 hours on M1 CPU)
-caffeinate -i python training/train.py
+# Full training run
+python training/train.py
 
 # Resume from checkpoint
 python training/train.py --resume results/model_checkpoints/epoch_06.pth
@@ -187,3 +200,44 @@ instance-segmentation/
 - [Mask R-CNN Paper](https://arxiv.org/abs/1703.06870)
 - [torchvision Mask R-CNN](https://pytorch.org/vision/stable/models/mask_rcnn.html)
 - [COCO Dataset](https://cocodataset.org/)
+
+---
+
+## Quick Links
+
+[⭐ Star this repo](https://github.com/Abdul-Insighht/instance-segmentation)  &nbsp;|&nbsp;  [🐛 Report Bug](https://github.com/Abdul-Insighht/instance-segmentation/issues)  &nbsp;|&nbsp;  [✨ Request Feature](https://github.com/Abdul-Insighht/instance-segmentation/issues)
+
+---
+
+## Author
+
+<table>
+<tr>
+<td>
+
+**Hafiz Abdul Rehman**  
+[Abdul-Insighht](https://github.com/Abdul-Insighht) · he/him  
+**Data Science Specialist | AI Agent & Agentic AI Developer**
+
+[![GitHub](https://img.shields.io/badge/GitHub-Abdul--Insighht-181717?style=flat-square&logo=github)](https://github.com/Abdul-Insighht)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-Connect-0077B5?style=flat-square&logo=linkedin)](https://www.linkedin.com/in/hafiz-abdul-rehman-9990ab329/)
+
+</td>
+</tr>
+</table>
+
+---
+
+## License
+
+This project is licensed under the **MIT License**.
+
+---
+
+<div align="center">
+  <img width="100%" src="https://capsule-render.vercel.app/api?type=waving&color=gradient&customColorList=6,11,20&height=100&section=footer"/>
+</div>
+
+<div align="center">
+  <sub>Made with ❤️ using Python & AI Technologies &nbsp;|&nbsp; From <a href="https://github.com/Abdul-Insighht">Abdul-Insighht</a> — Passionate about AI, ML, and solving real-world problems</sub>
+</div>

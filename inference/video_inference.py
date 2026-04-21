@@ -19,6 +19,7 @@ from tqdm import tqdm
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 from models.mask_rcnn import build_model, load_checkpoint
+from models.backbone_selection import get_device
 from inference.postprocess import postprocess_outputs
 from inference.webcam_segmenter import preprocess_frame, render_frame
 from training.visualization import CATEGORY_NAMES
@@ -31,7 +32,7 @@ def load_config(path: str) -> dict:
 
 def main(args):
     cfg    = load_config(args.config)
-    device = torch.device("cpu")
+    device = get_device()
     size   = cfg["model"]["min_size"]
 
     print(f"\nDevice:  {device}")

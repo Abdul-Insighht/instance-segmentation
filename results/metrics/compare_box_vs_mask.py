@@ -15,6 +15,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent.parent))
 import yaml, torch
 from data.coco_dataset import COCOSubsetDataset, get_val_transforms, collate_fn
 from models.mask_rcnn import build_model, load_checkpoint
+from models.backbone_selection import get_device
 from training.evaluate import evaluate_one_epoch
 from training.metrics import compute_coco_metrics, IOU_THRESHOLDS, CATEGORIES
 
@@ -26,7 +27,7 @@ OUT_DIR = Path("results/metrics")
 
 
 def main():
-    device = torch.device("cpu")
+    device = get_device()
 
     print("Loading model ...")
     model = build_model(num_classes=cfg["model"]["num_classes"], pretrained=False).to(device)

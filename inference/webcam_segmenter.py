@@ -23,6 +23,7 @@ from datetime import datetime
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 from models.mask_rcnn import build_model, load_checkpoint
+from models.backbone_selection import get_device
 from inference.postprocess import postprocess_outputs
 from training.visualization import INSTANCE_COLORS, CATEGORY_NAMES
 
@@ -145,7 +146,7 @@ def render_frame(frame_bgr, out, mode, score_thr, mask_thr=0.5):
 
 def main():
     cfg    = load_config("configs/mask_rcnn_config.yaml")
-    device = torch.device("cpu")
+    device = get_device()
     size   = cfg["model"]["min_size"]
 
     print(f"Device: {device}")
