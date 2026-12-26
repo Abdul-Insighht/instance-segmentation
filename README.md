@@ -1,5 +1,9 @@
 # Multi-Class Instance Segmentation (Mask R-CNN ResNet-50 FPN)
 
+[![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/)
+[![PyTorch](https://img.shields.io/badge/PyTorch-Mask%20R--CNN-EE4C2C?logo=pytorch&logoColor=white)](https://pytorch.org/)
+
+
 Modular **PyTorch / Torchvision** instance segmentation pipeline built on **Mask R-CNN (`maskrcnn_resnet50_fpn`)**, trained and evaluated in COCO format across **8 object categories (+ background)** at `512x512` resolution with **Albumentations** augmentations and `pycocotools` evaluation.
 
 ## Key Features
